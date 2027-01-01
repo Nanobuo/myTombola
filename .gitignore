@@ -1,0 +1,6 @@
+# chiavi di firma: mai nel repository
+*.jks
+*.keystore
+*.idsig
+android/build/
+__pycache__/

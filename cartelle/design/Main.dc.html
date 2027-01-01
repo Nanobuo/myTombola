@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Tabellone della tombola</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;family=Berkshire+Swash&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B3122B}a:hover{color:#7A0C1D}
+</style>
+</helmet>
+<div style="width: 1123px; height: 794px; box-sizing: border-box; padding: 38px 40px; background: #DDEFF2; display: flex; flex-direction: column; gap: 10px; font-family: 'Barlow Semi Condensed', sans-serif; color: #1B1B2A; overflow: hidden">
+<div style="position: relative; height: 96px; flex: none; border-radius: 14px; overflow: hidden; background: #14265C">
+<svg aria-hidden="true" width="1043" height="96" viewBox="0 0 1043 96" style="position: absolute; left: 0; top: 0">
+<g fill="#FFFFFF"><circle cx="40" cy="42" r="2"></circle><circle cx="22" cy="72" r="1.6"></circle><circle cx="505" cy="38" r="2"></circle><circle cx="548" cy="66" r="1.6"></circle><circle cx="596" cy="34" r="2"></circle><circle cx="640" cy="50" r="1.6"></circle><circle cx="905" cy="36" r="2"></circle><circle cx="960" cy="44" r="1.6"></circle><circle cx="1012" cy="34" r="2"></circle><circle cx="470" cy="76" r="1.6"></circle></g>
+<path d="M590 96 C650 88 690 56 722 34 L738 40 L752 33 L764 41 L778 34 C812 60 850 88 930 96 Z" fill="#5A4B8A"></path>
+<path d="M699 51 C708 45 715 39 722 34 L738 40 L752 33 L764 41 L778 34 C785 39 792 45 799 50 L788 55 L776 49 L764 58 L750 50 L736 58 L722 50 L711 57 Z" fill="#FFFFFF"></path>
+<path d="M600 53 C570 58 530 57 497 70 C530 50 566 46 598 45 Z" fill="#FFD766"></path>
+<path d="M610 32 L614.5 43 L626 44 L617 51.500 L620 63 L610 56.500 L600 63 L603 51.500 L594 44 L605.500 43 Z" fill="#FFC21F"></path>
+<g><rect x="860" y="66" width="24" height="30" fill="#E8503A"></rect><rect x="884" y="56" width="20" height="40" fill="#FFC21F"></rect><rect x="904" y="70" width="26" height="26" fill="#F7F3EA"></rect><rect x="930" y="60" width="22" height="36" fill="#F08A9B"></rect><path d="M952 66 a15 15 0 0 1 30 0 Z" fill="#2E9E6B"></path><rect x="952" y="66" width="30" height="30" fill="#F7F3EA"></rect><rect x="982" y="58" width="22" height="38" fill="#E8503A"></rect><rect x="1004" y="70" width="39" height="26" fill="#FFC21F"></rect></g>
+<g fill="#14265C"><rect x="868" y="74" width="7" height="9"></rect><rect x="891" y="64" width="6" height="8"></rect><rect x="891" y="79" width="6" height="8"></rect><rect x="913" y="78" width="7" height="8"></rect><rect x="938" y="68" width="6" height="8"></rect><rect x="938" y="82" width="6" height="8"></rect><rect x="963" y="78" width="8" height="18"></rect><rect x="990" y="66" width="6" height="8"></rect><rect x="990" y="81" width="6" height="8"></rect><rect x="1012" y="78" width="7" height="8"></rect><rect x="1028" y="78" width="7" height="8"></rect></g>
+<path d="M0 4 Q87 26 174 4 T348 4 T522 4 T696 4 T870 4 T1044 4" fill="none" stroke="#2E9E6B" stroke-width="3"></path>
+<path d="M0 4 Q87 26 174 4 Q261 26 348 4 Q435 26 522 4 Q609 26 696 4 Q783 26 870 4 Q957 26 1044 4" fill="none" stroke="#2E9E6B" stroke-width="3"></path>
+<g fill="#FFC21F"><circle cx="45" cy="16" r="5"></circle><circle cx="219" cy="16" r="5"></circle><circle cx="393" cy="16" r="5"></circle><circle cx="567" cy="16" r="5"></circle><circle cx="741" cy="16" r="5"></circle><circle cx="915" cy="16" r="5"></circle></g>
+<g fill="#F0483E"><circle cx="87" cy="19" r="5"></circle><circle cx="261" cy="19" r="5"></circle><circle cx="435" cy="19" r="5"></circle><circle cx="609" cy="19" r="5"></circle><circle cx="783" cy="19" r="5"></circle><circle cx="957" cy="19" r="5"></circle></g>
+<g fill="#6CC6E8"><circle cx="130" cy="16" r="5"></circle><circle cx="304" cy="16" r="5"></circle><circle cx="478" cy="16" r="5"></circle><circle cx="652" cy="16" r="5"></circle><circle cx="826" cy="16" r="5"></circle><circle cx="1000" cy="16" r="5"></circle></g>
+</svg>
+<h1 style="position: absolute; left: 56px; top: 32px; margin: 0; font-family: 'Berkshire Swash', serif; font-weight: 400; font-size: 44px; line-height: 52px; color: #FFFFFF; white-space: nowrap">Tombola Napoletana</h1>
+</div>
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px 12px">
+<sc-for list="{{ blocks }}" as="b" hint-placeholder-count="6">
+<div style="background: {{ b.color }}; border-radius: 12px; padding: 6px; box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="15">
+<div style="background: #FFFFFF; border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 3px; text-align: center; min-width: 0; overflow: hidden">
+<div style="font-family: 'Alfa Slab One', serif; font-size: 27px; line-height: 27px; color: {{ b.color }}">{{ c.n }}</div>
+<div style="font-size: 12px; line-height: 12px; font-weight: 600; text-wrap: balance">{{ c.t }}</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+const names = ["L’Italia","’A piccerella","’A jatta","’O puorco","’A mano","Chella ca guarda ’nterra","’O vasetto","’A Maronna","’A figliata","’E fasule",
+"’E suricille","’O surdato","Sant’Antonio","’O mbriaco","’O guaglione","’O culo","’A disgrazia","’O sanghe","’A resata","’A festa",
+"’A femmena annura","’O pazzo","’O scemo","’E gguardie","Natale","Nanninella","’O cantero","’E zizze","’O pate d’ ’e criature","’E ppalle d’ ’o tenente",
+"’O padrone ’e casa","’O capitone","Ll’anne ’e Cristo","’A capa","L’aucelluzzo","’E castagnelle","’O monaco","’E mmazzate","’A funa ’nganna","’A paposcia",
+"’O curtiello","’O ccafè","Onna Pereta for’ ’o balcone","’E ccancelle","’O vino bbuono","’E denare","’O muorto","’O muorto che parla","’O piezzo ’e carne","’O ppane",
+"’O ciardino","’A mamma","’O viecchio","’O cappiello","’A museca","’A caruta","’O scartellato","’O paccotto","’E pile","’O lamiento",
+"’O cacciatore","’O muorto acciso","’A sposa","’A sciammeria","’O chianto","’E ddoje zetelle","’O totaro int’ ’a chitarra","’A zuppa cotta","Sott’ e ’ncoppa","’O palazzo",
+"L’ommo ’e mmerda","’A maraviglia","’O spitale","’A rotta","Pulecenella","’A funtana","’E riavulille","’A bella figliola","’O mariuolo","’A vocca",
+"’E sciure","’A tavula ’mbandita","’O maletiempo","’A cchiesa","Ll’aneme ’o priatorio","’A puteca","’E perucchie","’E casecavalle","’A vecchia","’A paura"];
+const colors = ["#C4162F","#0E7048","#1F4FA8","#B34700","#7A2A86","#0B6E7D"];
+const blocks = colors.map((color, i) => {
+const start = Math.floor(i / 2) * 30 + (i % 2) * 5;
+const cells = [];
+for (let r = 0; r < 3; r++) for (let k = 1; k <= 5; k++) { const n = start + r * 10 + k; cells.push({ n, t: names[n - 1] }); }
+return { color, cells };
+});
+return { blocks };
+}
+}
+</script>
+</body>
+</html>

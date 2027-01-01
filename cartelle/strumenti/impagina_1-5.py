@@ -63,5 +63,5 @@ renderVals() {{ return {{}}; }}
 </body>
 </html>
 ''')
-    cv['boards'][f]=dict(x=x,y=0,w=794,h=1123,title=f'Cartelle {s+1} · {name}',paper='a4'); cv['order'].append(f); x+=874
+    cv['boards'][f]=dict(x=x,y=0,w=794,h=1123,title=f'Cartelle {s+1} · {name}',paper='a4'); f in cv['order'] or cv['order'].append(f); x+=874
 json.dump(cv,open('../design/canvas.json','w'),ensure_ascii=False)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sacchetto della tombola</title>
-<meta name="claude:search" content="Estrattore di numeri per la tombola napoletana. Si dà il via e i numeri escono da soli: si sentono i numerini di legno che si mescolano, una mano pesca e il numero si scopre una cifra alla volta, con il significato della Smorfia. Ha un tabellone dei numeri usciti e i numeri del cuore da aspettare. Simile a un bingo caller natalizio.">
+<meta name="claude:search" content="Estrattore di numeri per la tombola napoletana. Si dà il via e i numeri escono da soli: si sentono i numerini di legno che si mescolano, una mano pesca e il numero si scopre una cifra alla volta, con il significato della Smorfia. Ha un tabellone dei numeri usciti e i numeri del cuore da aspettare, e crea nuove cartelle da stampare. Simile a un bingo caller natalizio.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 /*FONTS*/
@@ -96,13 +96,14 @@ fieldset{border:0;padding:0;margin:20px auto 0!important}legend{padding:0;margin
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.seg button{border-radius:10px;background:#24397C;padding:8px}
 [aria-pressed=true].opt{background:var(--gold);color:#1B1B2A}
 #new{width:100%;display:block;margin-top:20px!important;border-radius:12px;border:2px solid #EE5F70;padding:10px}
-@media(min-width:900px){body{display:grid;grid-template-columns:minmax(0,1fr) 520px}#board{display:block;position:static;height:100vh}#set{left:auto;width:520px}#open,#close{display:none}.row{grid-template-columns:2fr 1fr}}
+@media(min-width:900px){body{display:grid;grid-template-columns:minmax(0,1fr) 520px}#board{display:block;position:static;height:100vh}#set,#make{left:auto;width:520px}#open,#close{display:none}.row{grid-template-columns:2fr 1fr}}
 </style>
 <section id="board" class="sheet" aria-label="Tabellone">
 <div class="top"><h2>Tabellone</h2><button class="btn" id="close" style="padding-inline:12px">Torna al sacchetto</button></div>
 <p>Tocca i numeri che aspetti: il sacchetto ti terrà sulle spine quando può uscire uno di loro. L’estrazione resta casuale.</p>
 <div id="grid"></div>
 <button id="new">Nuova partita</button>
+<button class="btn" id="cards" style="display:block;width:100%;margin-top:12px">Crea cartelle da stampare</button>
 </section>
 <section id="set" class="sheet" aria-label="Impostazioni">
 <div class="top"><h2>Impostazioni</h2><button class="btn" id="done" style="padding-inline:18px">Fatto</button></div>
@@ -115,6 +116,35 @@ fieldset{border:0;padding:0;margin:20px auto 0!important}legend{padding:0;margin
 <h3>Suoni</h3>
 <button class="sw" id="sound"><span>Rumori del sacchetto</span><i></i></button>
 </section>
+<style>
+.num{display:flex;align-items:center;gap:8px}.num button{width:56px;min-height:48px;border-radius:10px;background:#24397C;font-size:24px}.num output{flex:1;text-align:center;font:400 24px/1 'Alfa Slab One',serif}
+#from{width:100%;min-height:48px;border-radius:10px;border:2px solid #4A62AE;background:#0C1840;color:#fff;font:400 20px 'Alfa Slab One',serif;padding:6px 14px}
+.big{display:block;width:100%;margin-top:18px!important}.big[hidden]{display:none}
+#prev{display:grid;gap:10px;margin-top:16px!important}#prev .pg{zoom:.41}
+@media(min-width:560px){#prev .pg{zoom:.6}}
+#print{display:none}
+.pg{width:794px;height:1122px;padding:0 40px;background:#fff;display:flex;flex-direction:column;justify-content:center;overflow:hidden;margin-inline:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ct{height:160px;flex:none;border-radius:10px;padding:6px;display:flex;gap:6px;background:var(--c)}
+.ct+.ct{margin-top:17px;position:relative}.ct+.ct::before{content:"";position:absolute;left:0;right:0;top:-9px;border-top:1px dashed #767676}
+.ct aside{width:54px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0;color:#fff;font:600 14px/16px 'Barlow Semi Condensed',sans-serif}
+.ct aside b{writing-mode:vertical-rl;transform:rotate(180deg);font:400 20px/24px 'Berkshire Swash',serif}
+.ct>div{flex:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:4px;font:400 31px/31px 'Alfa Slab One',serif;color:var(--c)}
+.ct span{background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center}.ct .v{background:var(--t)}
+@page{size:A4 portrait;margin:0}
+@media print{html,body{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important}#app,.sheet{display:none!important}#print{display:block!important}#print .pg{break-after:page;break-inside:avoid}#print .pg:last-child{break-after:auto}}
+</style>
+<section id="make" class="sheet" aria-label="Crea cartelle">
+<div class="top"><h2>Crea cartelle</h2><button class="btn" id="mdone" style="padding-inline:18px">Chiudi</button></div>
+<p>Ogni foglio A4 ha 6 cartelle da ritagliare, tutte diverse da quelle che hai già.</p>
+<fieldset><legend>Quanti fogli</legend><div class="num"><button id="less" aria-label="Un foglio in meno">−</button><output id="qty" aria-live="polite"></output><button id="more" aria-label="Un foglio in più">+</button></div></fieldset>
+<fieldset><legend><label for="from">Numera le cartelle a partire da</label></legend><input id="from" type="number" inputmode="numeric" min="1" max="9999"></fieldset>
+<button class="btn main big" id="gen">Crea le cartelle</button>
+<p id="note" role="status"></p>
+<button class="btn big" id="out" hidden style="margin-top:0!important;background:var(--gold);color:#1B1B2A">Stampa o salva in PDF</button>
+<div id="prev"></div>
+</section>
+<div id="print"></div>
+<script src="cartelle.js"></script>
 <script src="voce-elsa.js"></script>
 <script src="voce-nicola.js"></script>
 <script src="voce-sara.js"></script>
@@ -339,7 +369,7 @@ $("open").onclick=()=>{$("board").classList.add("on");$("close").focus()};
 $("close").onclick=()=>{$("board").classList.remove("on");$("open").focus()};
 $("gear").onclick=()=>{$("set").classList.add("on");$("done").focus()};
 $("done").onclick=()=>{$("set").classList.remove("on");$("gear").focus()};
-window.goBack=()=>{if($("set").classList.contains("on")){$("done").click();return true}const o=$("board").classList.contains("on");if(o)$("close").click();return o};
+window.goBack=()=>{if($("make").classList.contains("on")){$("mdone").click();return true}if($("set").classList.contains("on")){$("done").click();return true}const o=$("board").classList.contains("on");if(o)$("close").click();return o};
 addEventListener("keydown",e=>{if(e.key==="Escape")goBack()});
 $("grid").onclick=e=>{const n=+e.target.dataset.n;if(!n||S.out.includes(n))return;S.hope=S.hope.includes(n)?S.hope.filter(x=>x!==n):[...S.hope,n];save();render()};
 $("speed").onclick=e=>{if(e.target.dataset.v){S.speed=+e.target.dataset.v;save();render()}};
@@ -354,6 +384,61 @@ $("new").onclick=()=>{
   if(!sure){$("new").textContent="Tocca di nuovo per azzerare tutto";sure=setTimeout(()=>{sure=0;$("new").textContent="Nuova partita"},3500);return}
   clearTimeout(sure);sure=0;$("new").textContent="Nuova partita";S.out=[];S.hope=[];save();$("tok").className="";hush();render();welcome();$("board").classList.remove("on");
 };
+/* cartelle da stampare: 15 numeri, 5 per riga, decine in colonna; 6 cartelle = 1-90 una volta sola */
+const KC="tombola-cartelle-1",DEC=Array.from({length:9},(_,c)=>Array.from({length:c?c===8?11:10:9},(_,i)=>c*10+i+(c?0:1)));
+let C={next:49,used:[],last:null},lot=null,qty=1;
+try{const d=JSON.parse(localStorage.getItem(KC));if(d&&d.next>0&&Array.isArray(d.used))C={next:d.next,used:d.used,last:d.last||null}}catch{}
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sum=a=>a.reduce((x,y)=>x+y,0),sign=g=>g.flat().filter(Boolean).sort((a,b)=>a-b).join(".");
+function quote(){ /* quanti numeri per colonna in ognuna delle 6 cartelle */
+  for(;;){
+    const m=Array.from({length:6},()=>Array(9).fill(1));let ok=true;
+    for(const c of mix([0,1,2,3,4,5,6,7,8]))for(let k=DEC[c].length-6;k>0&&ok;k--){
+      const o=[0,1,2,3,4,5].filter(i=>sum(m[i])<15&&m[i][c]<3);if(!o.length){ok=false;break}
+      const lo=Math.min(...o.map(i=>sum(m[i]))),z=o.filter(i=>sum(m[i])<=lo+1);m[z[rnd(z.length)]][c]++;
+    }
+    if(ok&&m.every(x=>sum(x)===15))return m;
+  }
+}
+function place(q){ /* 5 per riga, evitando lunghe file di numeri attaccati */
+  for(let t=1;;t++){
+    const g=[0,1,2].map(()=>Array(9).fill(0));
+    q.forEach((n,c)=>mix([0,1,2]).slice(0,n).forEach(r=>g[r][c]=1));
+    const run=t<800?"1111":"11111";
+    if(g.every(r=>sum(r)===5&&!r.join("").includes(run)))return g;
+  }
+}
+function sheetOf(seen){
+  for(;;){
+    const pool=DEC.map(mix),S=quote().map(q=>{const g=place(q);q.forEach((n,c)=>{const v=pool[c].splice(0,n).sort((a,b)=>a-b);for(const r of g)if(r[c])r[c]=v.shift()});return g}),k=S.map(sign);
+    if(k.every(x=>!seen.has(x))){k.forEach(x=>seen.add(x));return S}
+  }
+}
+function page(S,n){
+  const T=window.CARTELLE.temi,t=T[((n-1)/6|0)%T.length],svg=(w,i)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 40 40">${i}</svg>`;
+  return`<div class="pg" style="--c:${t.col};--t:${t.tint}">`+S.map((g,i)=>`<div class="ct"><aside>${svg(36,t.icona)}<b>Tombola</b>N. ${n+i}</aside><div>${g.flat().map(v=>v?`<span>${v}</span>`:`<span class="v">${svg(24,t.vuota)}</span>`).join("")}</div></div>`).join("")+"</div>";
+}
+function showLot(b,txt){lot=b;const h=b.fogli.map((S,i)=>page(S,b.da+i*6)).join("");$("print").innerHTML=h;$("prev").innerHTML=h;$("out").hidden=false;$("note").textContent=txt}
+const range=b=>`dalla ${b.da} alla ${b.da+b.fogli.length*6-1}`;
+const setQty=n=>{qty=Math.max(1,Math.min(20,n));$("qty").textContent=qty===1?"1 foglio":qty+" fogli"};
+$("less").onclick=()=>setQty(qty-1);$("more").onclick=()=>setQty(qty+1);
+$("gen").onclick=()=>{
+  const da=Math.max(1,Math.min(9999,Math.floor(+$("from").value)||C.next));$("from").value=da;
+  const seen=new Set([...window.CARTELLE.usate,...C.used]),fogli=Array.from({length:qty},()=>sheetOf(seen));
+  showLot({da,fogli},`Pronte ${qty*6} cartelle, ${range({da,fogli})}. Se non ti convincono, creale di nuovo.`);
+};
+$("out").onclick=()=>{
+  if(!lot)return;
+  const app=window.Android&&window.Android.print;let framed=false;try{framed=self!==top}catch{framed=true}
+  if(!app&&framed){$("note").textContent="Da questa pagina la stampa è bloccata. Usa l’app sul telefono, oppure apri app/index.html sul PC.";return}
+  C.used=[...new Set([...C.used,...lot.fogli.flat().map(sign)])];C.next=Math.max(C.next,lot.da+lot.fogli.length*6);C.last=lot;
+  try{localStorage.setItem(KC,JSON.stringify(C))}catch{}
+  $("from").value=C.next;$("note").textContent=`Cartelle ${range(lot)}: scegli A4 e scala 100%. Le prossime partiranno dalla ${C.next}.`;
+  if(app)window.Android.print("Tombola, cartelle "+range(lot));else window.print();
+};
+$("cards").onclick=()=>{halt();$("make").classList.add("on");if(!lot){$("from").value=C.next;if(C.last)showLot(C.last,`Qui sotto le ultime che hai stampato, ${range(C.last)}: puoi ristamparle o crearne altre.`)}$("mdone").focus()};
+$("mdone").onclick=()=>{$("make").classList.remove("on");$("cards").focus()};
+setQty(1);
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 const start=d=>{load(d);render();if(!busy)welcome();pose(0)};

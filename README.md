@@ -1,3 +1,8 @@
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="logo/logo-scuro.svg">
+<img alt="myTombola" src="logo/logo.svg" height="160">
+</picture>
+
 # myTombola
 
 Tombola napoletana di Natale: cartelle e tabellone da stampare, più un'app che estrae i numeri da sola, con il sacchetto che si agita, la suspense e la voce che chiama.
@@ -32,7 +37,8 @@ Ogni cartella ha 15 numeri, 5 per riga, con le decine in colonna. Le 6 cartelle 
 
 | Cartella | Contenuto |
 | --- | --- |
-| `app/` | L'app in HTML. Si modifica `src.html`; `build.py` inserisce i caratteri e crea `index.html`. I file `voce-*.js` contengono le chiamate registrate, `cartelle.js` i temi dei fogli e i numeri delle prime 48 cartelle. |
+| `app/` | L'app in HTML. Si modifica `src.html`; `build.py` inserisce caratteri, icona e logo e crea `index.html`. I file `voce-*.js` contengono le chiamate registrate, `cartelle.js` i temi dei fogli e i numeri delle prime 48 cartelle. |
+| `logo/` | Logo e icona in SVG e PNG, e `crea_logo.py` che li genera. |
 | `android/` | Il contenitore Android e `build.sh`, che crea l'APK. |
 | `cartelle/` | I fogli (`design/`), gli script che generano numeri e pagine (`strumenti/`) e `crea_pdf.py`. |
 
